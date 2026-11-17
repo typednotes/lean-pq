@@ -16,6 +16,8 @@ namespace LeanPq
 structure PqTask (α : Type) where
   task : Task (Except LeanPq.Error α)
 
+variable {perm perm' : Permission} {α β : Type}
+
 namespace PqM
 
 /-- Spawn a PqM action on a new background connection.

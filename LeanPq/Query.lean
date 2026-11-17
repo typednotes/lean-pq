@@ -290,6 +290,8 @@ end Query
 
 namespace PqM
 
+variable {perm : Permission}
+
 /-- Execute a type-safe query. The permission proof is auto-discharged by `by decide`
     for valid combinations and fails at compile time for invalid ones. -/
 def execQuery (q : Query) (_h : q.permissionLevel.le perm = true := by decide)

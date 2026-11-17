@@ -156,9 +156,10 @@ experiments are logged too.
 
 - Use the standard type-checker of the language/framework in its strictest practical mode, run it in
   CI, and keep it at zero errors. For this project: Lean 4 (toolchain `leanprover/lean4:v4.29.0-rc1`, pinned in `lean-toolchain`),
-  checked by `lake build`. Settings in use: `lakefile.lean` sets no `leanOptions`/`moreLeanArgs`, so
-  Lean's defaults apply (`autoImplicit` on, warnings are not errors), and CI (`lean-action`) does
-  not pass `--wfail`. The C FFI file `LeanPq/extern.c` is compiled with `-fPIC` and no extra warning
+  with `autoImplicit` and `relaxedAutoImplicit` off for the package (`leanOptions` in
+  `lakefile.lean`), and `lake build --wfail` in CI (`lean-action` `build-args`): warnings, including
+  `sorry`, fail the build. Run `lake build --wfail` locally (and `lake build --wfail tests examples`
+  for the non-default targets). The C FFI file `LeanPq/extern.c` is compiled with `-fPIC` and no extra warning
   flags.
 - Make illegal states unrepresentable: precise types, enums/sum types over strings and flags, new
   types for identifiers and units, immutable data by default. Avoid `Any`, casts and ignores; when

@@ -39,6 +39,7 @@ def linkArgs : Array String := run_io do
 package leanPq where
   version := v!"0.1.0"
   moreLinkArgs := linkArgs
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩]
 
 def buildType := match get_config? buildType with | some "debug" => Lake.BuildType.debug | _ => Lake.BuildType.release
 

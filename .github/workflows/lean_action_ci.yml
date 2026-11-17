@@ -29,6 +29,7 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           test: false
+          build-args: "--wfail"
 
   test:
     runs-on: ubuntu-latest
@@ -62,3 +63,4 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           test: true
+          build-args: "--wfail"

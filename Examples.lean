@@ -5,7 +5,7 @@ open LeanPq.Extern
 open LeanPq.Syntax
 
 /-- Helper to convert IO errors to LeanPq.Error for EIO composition. -/
-def IO.toLeanPqEIO (action : IO α) : EIO LeanPq.Error α :=
+def IO.toLeanPqEIO {α : Type} (action : IO α) : EIO LeanPq.Error α :=
   action.toEIO (fun e => LeanPq.Error.otherError (toString e))
 
 -- Example 1: pq! macro — the primary query-building interface

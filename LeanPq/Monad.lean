@@ -57,6 +57,8 @@ structure PqM (perm : Permission) (α : Type) where
 
 namespace PqM
 
+variable {perm : Permission} {α β : Type}
+
 @[inline] def pure' (a : α) : PqM perm α :=
   ⟨fun _ => Pure.pure a⟩
 

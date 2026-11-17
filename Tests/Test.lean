@@ -16,7 +16,7 @@ def conninfo := "host=localhost port=5432 user=postgres password=test dbname=pos
 
 /-! ## Helper: assert with descriptive failure -/
 
-def assertEq [BEq α] [ToString α] (label : String) (actual expected : α) : EIO LeanPq.Error Unit :=
+def assertEq {α : Type} [BEq α] [ToString α] (label : String) (actual expected : α) : EIO LeanPq.Error Unit :=
   if actual == expected then pure ()
   else throw (.otherError s!"{label}: expected '{expected}', got '{actual}'")
 
