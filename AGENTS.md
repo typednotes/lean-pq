@@ -1,6 +1,6 @@
 # AGENTS.md — lean-pq
 
-<!-- agents-md standard v3 — github.com/ngrislain/agents. Refresh with the agents-md skill. -->
+<!-- agents-md standard v4 — github.com/ngrislain/agents. Refresh with the agents-md skill. -->
 
 Instructions for coding agents (Claude Code, Codex, pi, opencode, …) and for humans working on
 this project. `CLAUDE.md` imports this file; edit this one.
@@ -45,7 +45,11 @@ Before declaring a change done, run type-check, tests and lint, and report their
 
 **Confirm explicitly every time**, even if a similar action was approved earlier — approval does
 not carry over to a new context:
-- `git push` of any kind; never force-push, and never push to `main`/`master` directly;
+- `git push` only when explicitly requested by the user for that operation. Direct pushes to
+  `main`/`master` are permitted only when explicitly specified. A request specifying the push
+  scope (repositories, remote, branches and any tags), including an explicit command or batch,
+  counts as confirmation; do not ask again for the same operation. Approval does not extend to
+  later pushes. Never force-push or rewrite pushed history;
 - opening, merging or closing a PR/MR, posting review comments, tagging, releasing, publishing a
   package or image;
 - deploying to any environment (dev, staging, prod);
@@ -156,8 +160,8 @@ experiments are logged too.
 
 - Use the standard type-checker of the language/framework in its strictest practical mode, run it in
   CI, and keep it at zero errors. For this project: Lean 4 (toolchain `leanprover/lean4:v4.29.0-rc1`, pinned in `lean-toolchain`),
-  with `autoImplicit` and `relaxedAutoImplicit` off for the package (`leanOptions` in
-  `lakefile.lean`), and `lake build --wfail` in CI (`lean-action` `build-args`): warnings, including
+  with `autoImplicit` on (Lean's default: it only automates implicit binders, which are still fully checked),
+  and `lake build --wfail` in CI (`lean-action` `build-args`): warnings, including
   `sorry`, fail the build. Run `lake build --wfail` locally (and `lake build --wfail tests examples`
   for the non-default targets). The C FFI file `LeanPq/extern.c` is compiled with `-fPIC` and no extra warning
   flags.

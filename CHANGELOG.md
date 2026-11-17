@@ -8,6 +8,12 @@ Earlier releases (v0.1.0 and before) are described by their git tags.
 
 ## [Unreleased]
 
+### Changed
+
+- `autoImplicit` is back to Lean's default (on): it automates implicit binders,
+  which are still fully checked, so it is not a weakening (agents-md standard v4).
+  Warnings still fail the build (`lake build --wfail`).
+
 ## [0.1.1] — 2026-11-17
 
 No change to the library's API or behaviour.
