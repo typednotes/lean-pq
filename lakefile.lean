@@ -37,7 +37,7 @@ def linkArgs : Array String := run_io do
     return <- linkArgsLinux
 
 package leanPq where
-  version := v!"0.1.0"
+  version := v!"0.1.1"
   moreLinkArgs := linkArgs
   leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩]
 
