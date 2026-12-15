@@ -8,6 +8,10 @@ Earlier releases (v0.1.0 and before) are described by their git tags.
 
 ## [Unreleased]
 
+### Added
+
+- Root `run.sh` menu for building, testing and running the PostgreSQL example.
+
 ### Changed
 
 - `autoImplicit` is back to Lean's default (on): it automates implicit binders,

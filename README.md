@@ -193,6 +193,9 @@ require leanpq from git "https://github.com/user/lean-pq" @ "main"
 
 ### Build and test
 
+Use `./run.sh` for the task menu or `./run.sh --help` for commands and defaults
+from [`run.toml`](run.toml). The tests and CRUD example need a local database.
+
 ```bash
 lake build                                       # build library
 docker compose -f Tests/docker-compose.yml up -d  # start test database
