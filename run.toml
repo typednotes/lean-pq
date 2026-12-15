@@ -1,0 +1,12 @@
+# Project tasks. Use single-line literal strings. Inline comments appear in help.
+[build]
+default = 'library'
+library = 'lake build' # Build the Lean library and native libpq bindings.
+
+[test]
+default = 'postgres'
+postgres = 'lake test' # Requires the local PostgreSQL test database (see README).
+
+[examples]
+default = 'crud'
+crud = 'lake exe examples' # Run the CRUD example against local PostgreSQL.
